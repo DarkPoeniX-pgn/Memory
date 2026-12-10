@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Memory-Spiel</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #e6f3ff; }
+  h1 { color: #333; }
+  #board { display: grid; grid-template-columns: repeat(4, 80px); gap: 10px; margin: 20px auto; width: 350px; }
+  .card { width: 80px; height: 80px; background: #4a90e2; color: white; font-size: 32px; line-height: 80px; cursor: pointer; border-radius: 8px; }
+  .card.flipped { background: white; color: #333; }
+  #moves { font-size: 20px; margin: 10px; }
+  button { padding: 10px 20px; font-size: 16px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Memory-Spiel</h1>
+<div id="moves">Züge: 0</div>
+<div id="board"></div>
+<button onclick="resetGame()">Neu starten</button>
+
+<script>
+const board = document.getElementById('board');
+const movesEl = document.getElementById('moves');
+const symbols = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
+let cards = [];
+let flipped = [];
+let moves = 0;
+let matched = 0;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function createBoard() {
+  board.innerHTML = '';
+  const pairs = [...symbols, ...symbols];
+  cards = shuffle(pairs);
+  cards.forEach((sym, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.index = i;
+    card.dataset.symbol = sym;
+    card.textContent = '?';
+    card.addEventListener('click', flipCard);
+    board.appendChild(card);
+  });
+}
+
+function flipCard(e) {
+  const card = e.target;
+  if (flipped.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  card.textContent = card.dataset.symbol;
+  flipped.push(card);
+
+  if (flipped.length === 2) {
+    moves++;
+    movesEl.textContent = 'Züge: ' + moves;
+    setTimeout(checkMatch, 800);
+  }
+}
+
+function checkMatch() {
+  const [a, b] = flipped;
+  if (a.dataset.symbol === b.dataset.symbol) {
+    a.classList.add('matched');
+    b.classList.add('matched');
+    matched += 2;
+    if (matched === cards.length) {
+      setTimeout(() => alert('Gewonnen! Züge: ' + moves), 200);
+    }
+  } else {
+    a.classList.remove('flipped');
+    b.classList.remove('flipped');
+    a.textContent = '?';
+    b.textContent = '?';
+  }
+  flipped = [];
+}
+
+function resetGame() {
+  moves = 0;
+  matched = 0;
+  flipped = [];
+  movesEl.textContent = 'Züge: 0';
+  createBoard();
+}
+
+createBoard();
+</script>
+</body>
+</html>
