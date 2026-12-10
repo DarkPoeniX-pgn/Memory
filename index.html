@@ -2,22 +2,62 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Memory-Spiel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory</title>
 <style>
-  body { font-family: Arial, sans-serif; text-align: center; background: #e6f3ff; }
-  h1 { color: #333; }
-  #board { display: grid; grid-template-columns: repeat(4, 80px); gap: 10px; margin: 20px auto; width: 350px; }
-  .card { width: 80px; height: 80px; background: #4a90e2; color: white; font-size: 32px; line-height: 80px; cursor: pointer; border-radius: 8px; }
-  .card.flipped { background: white; color: #333; }
-  #moves { font-size: 20px; margin: 10px; }
-  button { padding: 10px 20px; font-size: 16px; margin-top: 10px; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin: 0;
+  }
+  h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+  #moves { font-size: 1.4rem; margin: 10px; }
+  #board {
+    display: grid;
+    grid-template-columns: repeat(4, 90px);
+    gap: 12px;
+    margin: 20px;
+  }
+  .card {
+    width: 90px;
+    height: 90px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 15px;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .card.flipped { background: white; color: #333; transform: scale(1.05); }
+  .card.matched { opacity: 0.7; }
+  button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #f5576c;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  a { color: white; margin-top: 25px; text-decoration: none; opacity: 0.8; }
 </style>
 </head>
 <body>
-<h1>Memory-Spiel</h1>
-<div id="moves">Züge: 0</div>
-<div id="board"></div>
-<button onclick="resetGame()">Neu starten</button>
+  <h1>🧠 Memory</h1>
+  <div id="moves">Züge: 0</div>
+  <div id="board"></div>
+  <button onclick="resetGame()">Neu starten</button>
+  <a href="index.html">← Zurück zur Übersicht</a>
 
 <script>
 const board = document.getElementById('board');
@@ -43,7 +83,6 @@ function createBoard() {
   cards.forEach((sym, i) => {
     const card = document.createElement('div');
     card.className = 'card';
-    card.dataset.index = i;
     card.dataset.symbol = sym;
     card.textContent = '?';
     card.addEventListener('click', flipCard);
@@ -61,7 +100,7 @@ function flipCard(e) {
   if (flipped.length === 2) {
     moves++;
     movesEl.textContent = 'Züge: ' + moves;
-    setTimeout(checkMatch, 800);
+    setTimeout(checkMatch, 700);
   }
 }
 
@@ -72,7 +111,7 @@ function checkMatch() {
     b.classList.add('matched');
     matched += 2;
     if (matched === cards.length) {
-      setTimeout(() => alert('Gewonnen! Züge: ' + moves), 200);
+      setTimeout(() => alert('Gewonnen! 🎉 Züge: ' + moves), 200);
     }
   } else {
     a.classList.remove('flipped');
@@ -95,3 +134,4 @@ createBoard();
 </script>
 </body>
 </html>
+
